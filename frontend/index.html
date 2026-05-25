@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TODO-vibe</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main>
+      <h1>TODO-vibe</h1>
+
+      <section class="controls">
+        <form id="todo-form">
+          <input id="title" placeholder="New todo title" required maxlength="200" />
+          <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit">Add</button>
+        </form>
+
+        <div class="filters">
+          <label>Show:
+            <select id="filter-status">
+              <option value="">All</option>
+              <option value="open">Open</option>
+              <option value="complete">Complete</option>
+            </select>
+          </label>
+          <label>Priority:
+            <select id="filter-priority">
+              <option value="">All</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>Sort:
+            <select id="sort-by">
+              <option value="id">ID</option>
+              <option value="title">Title</option>
+              <option value="priority">Priority</option>
+              <option value="status">Status</option>
+            </select>
+          </label>
+          <label>Order:
+            <select id="sort-order">
+              <option value="asc">Asc</option>
+              <option value="desc">Desc</option>
+            </select>
+          </label>
+          <button id="refresh">Refresh</button>
+          <div id="counts" class="counts" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <ul id="todos"></ul>
+
+      <div id="message" class="message" aria-live="polite"></div>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
